@@ -3,7 +3,7 @@ name: zanker-web-quality
 description: Bring a page or app to release quality in accessibility, SEO, performance and best practices on mobile, desktop and native surfaces, measured before and after with static checks, Lighthouse or Playwright lab metrics. Use for Lighthouse, Core Web Vitals, SEO or a pre-release quality pass.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-web-quality">

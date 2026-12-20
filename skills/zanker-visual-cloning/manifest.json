@@ -19,5 +19,5 @@
   "acceptance": ["Effects cite reference file and line", "Similarity measured per viewport", "Reduced motion and focus preserved"],
   "fallback": "Download with wget and read the files directly; report missing runtime facts without Playwright.",
   "tools": ["capture-reference.sh", "analyze-reference.sh", "compare-reference.sh", "audit.sh", "browser if available"],
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

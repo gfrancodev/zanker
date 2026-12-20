@@ -3,7 +3,7 @@ name: zanker-visual-cloning
 description: Reproduce a visual reference (URL, screenshot, video, Figma frame) with high fidelity in the user's project: download its static files with wget or Playwright, reverse engineer tokens, effects and behaviors from the real code, rebuild and measure pixel by pixel. Use for clone, replicate, match, or reproduce an effect or scroll experience.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-visual-cloning">

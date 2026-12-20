@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {readJsonFile, resolveWithin, toSafeSlug, writeJsonFile} from './common.mjs';
+import {readJsonFile, resolveWithin, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {resolveChromium} from './browser.mjs';
 
 /**
@@ -80,9 +80,8 @@ function validateSteps(steps) {
 
 async function recordFlow({chromium, url, steps, preset, directory, pauseMs}) {
   const browser = await chromium.launch({headless: true});
-  const size = {width: preset.viewport.width * preset.deviceScaleFactor, height: preset.viewport.height * preset.deviceScaleFactor};
   try {
-    const context = await browser.newContext({...preset, recordVideo: {dir: directory, size}});
+    const context = await browser.newContext({...preset, recordVideo: {dir: directory, size: preset.viewport}});
     await context.addInitScript(CURSOR_SCRIPT);
     const page = await context.newPage();
     await page.goto(url, {waitUntil: 'networkidle'});
@@ -102,18 +101,34 @@ async function recordFlow({chromium, url, steps, preset, directory, pauseMs}) {
   }
 }
 
-/** FFmpeg encoders by output format. */
+/** FFmpeg encoders by output format; `size` is the delivered frame in device pixels. */
 const ENCODERS = Object.freeze({
-  mp4: (input, output) => ['-y', '-i', input, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', output],
-  gif: (input, output) => ['-y', '-i', input, '-vf', 'fps=15,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse', output],
+  mp4: (input, output, size) => ['-y', '-i', input, '-vf', `scale=${size.width}:${size.height}:flags=lanczos`,
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', output],
+  gif: (input, output, size) => ['-y', '-i', input, '-vf',
+    `fps=15,scale=${Math.min(size.width, 800)}:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse`, output],
 });
 
-function encodeVideo(input, format) {
+/**
+ * Playwright records the page in CSS pixels and only ever scales a frame down,
+ * so the recording uses the viewport size and the encoder brings it to device pixels.
+ */
+function deliveredSize(preset) {
+  return {width: preset.viewport.width * preset.deviceScaleFactor, height: preset.viewport.height * preset.deviceScaleFactor};
+}
+
+function upscaleNote(preset, format) {
+  if (preset.deviceScaleFactor === 1 || format === 'webm') return null;
+  const size = deliveredSize(preset);
+  return `Recorded at ${preset.viewport.width}x${preset.viewport.height} CSS pixels and upscaled to ${size.width}x${size.height}: Playwright video does not capture device pixels, so fine text is softer than a ${preset.deviceScaleFactor}x screenshot.`;
+}
+
+function encodeVideo(input, format, preset) {
   if (format === 'webm') return {file: input, note: null};
   const ffmpeg = spawnSync('ffmpeg', ['-version'], {stdio: 'ignore'});
   if (ffmpeg.status !== 0) return {file: input, note: `FFmpeg not found: kept WebM instead of ${format}.`};
   const output = input.replace(/\.webm$/, `.${format}`);
-  const run = spawnSync('ffmpeg', ENCODERS[format](input, output), {encoding: 'utf8'});
+  const run = spawnSync('ffmpeg', ENCODERS[format](input, output, deliveredSize(preset)), {encoding: 'utf8'});
   if (run.status !== 0) return {file: input, note: `FFmpeg failed: ${String(run.stderr).trim().split('\n').pop()}`};
   return {file: output, note: null};
 }
@@ -139,13 +154,14 @@ export async function recordDemo(options) {
   const format = String(options.format || 'mp4');
   if (!['webm', ...Object.keys(ENCODERS)].includes(format)) throw new Error('--format must be webm, mp4 or gif');
   const steps = validateSteps(readJsonFile(resolveWithin(project, String(options.steps))));
-  const chromium = await (options.loadChromium || resolveChromium)([project, process.cwd(), process.env.CLAUDE_PLUGIN_DATA].filter(Boolean));
+  const chromium = await (options.loadChromium || resolveChromium)(dependencySearchRoots(project));
   if (!chromium) throw new Error('Playwright is required to record a demo. Install it in the project or in the plugin data folder, with approval.');
   const directory = resolveWithin(project, path.join('.zanker', 'demos', toSafeSlug(options.name || `${Date.now()}`)));
   fs.mkdirSync(directory, {recursive: true});
   const recorded = await recordFlow({chromium, url: String(options.url), steps, preset, directory, pauseMs: Number(options.pause || DEFAULT_STEP_PAUSE_MS)});
-  const encoded = encodeVideo(recorded, format);
-  const result = {video: encoded.file, source: recorded, frame: options.frame || 'desktop', steps: steps.length, notes: [encoded.note].filter(Boolean)};
+  const encoded = encodeVideo(recorded, format, preset);
+  const result = {video: encoded.file, source: recorded, frame: options.frame || 'desktop', steps: steps.length,
+    notes: [encoded.note, encoded.note ? null : upscaleNote(preset, format)].filter(Boolean)};
   writeJsonFile(path.join(directory, 'demo.json'), result);
   return result;
 }

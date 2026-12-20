@@ -3,7 +3,7 @@ name: zanker-design-intelligence
 description: Run design-system generation, reference lookup, page-graph context, and component-catalog search when visual direction is open or the user requests a new system. Use for design system from reference, visual brief, catalog search.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-design-intelligence">

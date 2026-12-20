@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
-import {resolveOptionalDependency, resolveWithin, toSafeSlug, writeJsonFile} from './common.mjs';
+import {resolveOptionalDependency, resolveWithin, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {resolveChromium} from './browser.mjs';
 
 /**
@@ -240,9 +240,9 @@ function lighthouseCommand(searchRoots) {
   return onPath.status === 0 ? ['lighthouse', []] : null;
 }
 
-function runProcess(command, argumentList, timeoutMs) {
+function runProcess(command, argumentList, timeoutMs, environment = process.env) {
   return new Promise((resolve) => {
-    const child = spawn(command, argumentList, {stdio: ['ignore', 'ignore', 'pipe']});
+    const child = spawn(command, argumentList, {stdio: ['ignore', 'ignore', 'pipe'], env: environment});
     let stderr = '';
     const timer = setTimeout(() => child.kill('SIGTERM'), timeoutMs);
     child.stderr.on('data', (chunk) => {
@@ -269,12 +269,12 @@ function summarizeLighthouse(report) {
   };
 }
 
-async function runLighthouse(command, url, formFactor, outputDirectory) {
+async function runLighthouse(command, url, formFactor, outputDirectory, environment) {
   const outputPath = path.join(outputDirectory, `lighthouse-${formFactor}.json`);
   const presetArguments = formFactor === 'desktop' ? ['--preset=desktop'] : [];
   const [binary, prefix] = command;
   const run = await runProcess(binary, [...prefix, url, '--quiet', '--output=json', `--output-path=${outputPath}`,
-    '--chrome-flags=--headless=new --no-sandbox', ...presetArguments], LIGHTHOUSE_TIMEOUT_MS);
+    '--chrome-flags=--headless=new --no-sandbox', ...presetArguments], LIGHTHOUSE_TIMEOUT_MS, environment);
   if (!fs.existsSync(outputPath)) return {formFactor, error: `Lighthouse failed (exit ${run.status}): ${run.stderr.trim().split('\n').pop()}`};
   return {formFactor, report: outputPath, ...summarizeLighthouse(JSON.parse(fs.readFileSync(outputPath, 'utf8')))};
 }
@@ -368,12 +368,22 @@ function parseFormFactors(value) {
   return requested;
 }
 
+/** Lighthouse finds Chrome on its own; without CHROME_PATH it is pointed at Playwright's Chromium when that resolves. */
+async function lighthouseEnvironment(searchRoots, loadChromium) {
+  if (process.env.CHROME_PATH) return process.env;
+  const chromium = await loadChromium(searchRoots).catch(() => null);
+  const executable = typeof chromium?.executablePath === 'function' ? chromium.executablePath() : '';
+  if (!executable || !fs.existsSync(executable)) return process.env;
+  return {...process.env, CHROME_PATH: executable};
+}
+
 async function runRuntimeLayer({document, formFactors, lighthouse, searchRoots, loadChromium, outputDirectory}) {
   if (!document.url) return {engine: 'none', results: [], limitation: 'Audited a file: no runtime metrics without a URL.'};
   const command = lighthouse === false ? null : lighthouseCommand(searchRoots);
   if (command) {
+    const environment = await lighthouseEnvironment(searchRoots, loadChromium);
     const results = [];
-    for (const formFactor of formFactors) results.push(await runLighthouse(command, document.url.href, formFactor, outputDirectory));
+    for (const formFactor of formFactors) results.push(await runLighthouse(command, document.url.href, formFactor, outputDirectory, environment));
     return {engine: 'lighthouse', results, limitation: null};
   }
   const chromium = await loadChromium(searchRoots);
@@ -404,7 +414,7 @@ export async function auditQuality(options) {
   const checks = runStaticChecks(document);
   const runtime = await runRuntimeLayer({
     document, formFactors, lighthouse: options.lighthouse,
-    searchRoots: [project, process.cwd(), process.env.CLAUDE_PLUGIN_DATA].filter(Boolean),
+    searchRoots: dependencySearchRoots(project),
     loadChromium: options.loadChromium || resolveChromium, outputDirectory,
   });
   const report = {

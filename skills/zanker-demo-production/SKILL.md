@@ -3,7 +3,7 @@ name: zanker-demo-production
 description: Produce demo videos, GIFs and composed clips of features: Playwright walkthroughs, HyperFrames, FFmpeg, json-server mock data and licensed images. Use for demos, walkthroughs, launch or social videos, or realistic data and images to present a feature.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-demo-production">

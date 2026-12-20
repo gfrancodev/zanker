@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {createRequire} from 'node:module';
@@ -230,6 +231,37 @@ export function parseSafeHttpUrl(value, allowRemote = false) {
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Only HTTP(S) URLs permitted');
   if (allowRemote || LOOPBACK_URL_HOSTNAMES.includes(url.hostname)) return url;
   throw new Error('Remote URL requires --allow-remote');
+}
+
+/**
+ * The plugin's own data folder. Claude Code hands it to hooks and servers as
+ * `CLAUDE_PLUGIN_DATA` but not to commands the agent runs, so when the variable
+ * is absent it is derived from the install path (`plugins/cache/<marketplace>/<plugin>/<version>`
+ * maps to `plugins/data/<plugin>-<marketplace>`), and a source checkout falls back
+ * to the default `zanker@zanker` install.
+ *
+ * @param {Record<string, string|undefined>} [environment]
+ * @param {string} [pluginRoot]
+ * @param {string} [home]
+ * @returns {string}
+ */
+export function pluginDataDirectory(environment = process.env, pluginRoot = PLUGIN_ROOT, home = os.homedir()) {
+  if (environment.CLAUDE_PLUGIN_DATA) return environment.CLAUDE_PLUGIN_DATA;
+  const installed = /^(.*[\\/]plugins)[\\/]cache[\\/]([^\\/]+)[\\/]([^\\/]+)[\\/][^\\/]+$/.exec(pluginRoot);
+  if (installed) return path.join(installed[1], 'data', `${installed[3]}@${installed[2]}`.replace(/[^A-Za-z0-9_-]/g, '-'));
+  return path.join(home, '.claude', 'plugins', 'data', 'zanker-zanker');
+}
+
+/**
+ * Where optional dependencies are looked up, in order: the user's project, the
+ * working directory, then the plugin data folder, so one approved install of
+ * Playwright, Lighthouse or sharp serves every project.
+ *
+ * @param {string} [project] Absolute path of the project.
+ * @returns {string[]}
+ */
+export function dependencySearchRoots(project) {
+  return [...new Set([project, process.cwd(), pluginDataDirectory()].filter(Boolean))];
 }
 
 /**

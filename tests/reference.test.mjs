@@ -5,7 +5,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {captureReference, discoverReferences} from '../src/reference-capture.mjs';
+import {AssetStore, captureReference, discoverReferences} from '../src/reference-capture.mjs';
 import {analyzeReference} from '../src/reference-analysis.mjs';
 import {compareImages} from '../src/reference-compare.mjs';
 import {decodePng, encodePng} from '../src/png.mjs';
@@ -147,6 +147,23 @@ function solidImage(width, height, color) {
   for (let pixel = 0; pixel < width * height; pixel++) data.set([...color, 255], pixel * 4);
   return {width, height, data};
 }
+
+test('a redirected page is stored once and found under the URL that was requested', () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'zanker-store-'));
+  try {
+    const store = new AssetStore(directory, {maxAssets: 10, maxAssetBytes: 1e6, maxTotalBytes: 1e7});
+    const browserCopy = store.save('https://new.test/', Buffer.from('<!doctype html><p>browser</p>'), 'text/html', 'playwright');
+    const fetchCopy = store.save('https://old.test/', Buffer.from('<!doctype html><p>fetch</p>'), 'text/html', 'fetch', 'https://new.test/');
+    assert.equal(fetchCopy, browserCopy, 'the second download reuses the stored page');
+    assert.equal(store.entries().length, 1);
+    assert.equal(store.get('https://old.test/').source, 'playwright');
+    assert.equal(store.alias('https://start.test/', 'https://new.test/'), browserCopy);
+    assert.equal(store.alias('https://start.test/', 'https://missing.test/'), null, 'an unknown target aliases nothing');
+    assert.equal(store.get('https://start.test/'), browserCopy, 'an existing alias is kept');
+  } finally {
+    fs.rmSync(directory, {recursive: true, force: true});
+  }
+});
 
 test('the PNG codec round-trips RGBA pixels', () => {
   const image = solidImage(5, 3, [10, 200, 30]);

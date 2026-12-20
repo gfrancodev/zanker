@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-1f6feb">
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.1-1f6feb">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2ea043">
   <img alt="skills" src="https://img.shields.io/badge/skills-33-0ea5a4">
   <img alt="rules" src="https://img.shields.io/badge/knowledge-130%20rules-8957e5">
@@ -240,8 +240,18 @@ npm install -D playwright axe-core && npx playwright install chromium
 
 Reference capture uses `wget` when it is on PATH and falls back to plain HTTP. Lighthouse
 (`npm install -D lighthouse`) unlocks real Lighthouse scores in `quality-audit.sh`. FFmpeg turns demo
-recordings into MP4 and GIF. Playwright and Lighthouse also resolve from the plugin data folder, so one
-approved install serves every project.
+recordings into MP4 and GIF.
+
+Every script looks in your project first and then in the plugin data folder, so one install serves every
+project. For a Claude Code install from the `zanker` marketplace:
+
+```sh
+cd ~/.claude/plugins/data/zanker-zanker
+npm init -y && npm install playwright lighthouse && npx playwright install chromium
+```
+
+Lighthouse brings axe-core with it, so `audit.sh --axe` works from the same install. When `CHROME_PATH`
+is not set, Lighthouse runs on Playwright's Chromium.
 
 Without them, those commands say so rather than guessing.
 

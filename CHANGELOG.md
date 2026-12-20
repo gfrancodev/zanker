@@ -11,6 +11,23 @@ reorders the work is a minor at least.
 
 Nothing yet.
 
+## [1.2.1] - 2026-12-20
+
+### Fixed
+
+- Optional dependencies (Playwright, Lighthouse, axe-core, sharp) now resolve from the plugin data folder
+  even when the host does not pass `CLAUDE_PLUGIN_DATA`, which is the case for commands the agent runs.
+  Every script shares one lookup: project, working directory, plugin data folder.
+- `a11y-outline` crashed as soon as Playwright was installed, because it looked Playwright up with no
+  search roots.
+- Reference capture stored a redirected page twice and ran an unneeded HTTP fetch after the browser
+  visit; the requested URL is now an alias of the page the browser landed on.
+- Demo recording in the mobile and vertical frames filled only a quarter of the video and padded the
+  rest with gray. Playwright records in CSS pixels and never scales a frame up, so the recording now
+  uses the viewport size and FFmpeg brings it to device pixels, with a note in `demo.json`.
+- Lighthouse runs on Playwright's Chromium when `CHROME_PATH` is not set.
+- The "axe not installed" test no longer depends on what is installed on the machine running it.
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

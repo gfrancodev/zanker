@@ -3,7 +3,7 @@ name: zanker-anti-slop
 description: Detect and remove patterns that make UI look AI-generated (default fonts, purple gradients, glow, blur blobs, eyebrow labels, emoji badges, cliches, removed focus, motion without reduced motion), with Impeccable and Unslop methods built in. Use when UI looks generic or vibecoded, and before shipping generated UI.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-anti-slop">

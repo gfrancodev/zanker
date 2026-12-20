@@ -3,7 +3,7 @@ name: use-zanker
 description: Main entry point for Zanker, the UX/UI specialist whose job is to leave any interface flawless. Routes any frontend request to the right skills, scripts and files, in order. Use proactively for any UX, UI, accessibility, SEO, performance, cloning, motion, demo or design-system request, or when unsure which Zanker skill fits.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="use-zanker">

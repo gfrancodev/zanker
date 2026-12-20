@@ -3,7 +3,7 @@ name: zanker-icon-curation
 description: Select semantically correct icons with coherent family/weight and license metadata. Use for change icons, repeated icon problem, navigation iconography.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-icon-curation">

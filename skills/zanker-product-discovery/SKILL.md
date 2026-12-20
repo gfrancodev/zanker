@@ -3,7 +3,7 @@ name: zanker-product-discovery
 description: Discover product goals, users, jobs and evidence before redesigning a screen. Use for new page, redesign, unclear audience.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-product-discovery">

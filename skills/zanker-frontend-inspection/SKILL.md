@@ -3,7 +3,7 @@ name: zanker-frontend-inspection
 description: Map runtime UI elements to DOM, computed styles, component files and dependencies. Use for broken component, locate element, CSS diagnosis.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-frontend-inspection">

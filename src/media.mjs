@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {escapeHtml, resolveOptionalDependency, resolveWithin} from './common.mjs';
+import {escapeHtml, resolveOptionalDependency, resolveWithin, dependencySearchRoots} from './common.mjs';
 
 /**
  * Produces the two kinds of asset a screen needs and a repository can carry in
@@ -126,7 +126,7 @@ export async function optimizeImage({project, input, output, width = 1400, forma
   if (!fs.existsSync(source)) throw new Error('Input not found');
   if (!IMAGE_FORMATS.includes(format)) throw new Error('Unsupported format');
 
-  const sharpEntry = resolveOptionalDependency('sharp', [project]);
+  const sharpEntry = resolveOptionalDependency('sharp', dependencySearchRoots(project));
   if (!sharpEntry) {
     throw new Error('Sharp is optional. Install sharp in your project before optimizing: npm install -D sharp');
   }

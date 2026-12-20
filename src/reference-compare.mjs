@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
-import {resolveOptionalDependency, resolveWithin, toSafeSlug, writeJsonFile} from './common.mjs';
+import {resolveOptionalDependency, resolveWithin, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {decodePng, encodePng} from './png.mjs';
 
 /**
@@ -36,7 +36,7 @@ const REPORTED_REGIONS = 12;
 async function loadImage(filePath, project) {
   const buffer = fs.readFileSync(filePath);
   if (buffer.subarray(1, 4).toString('latin1') === 'PNG') return decodePng(buffer);
-  const sharpEntry = resolveOptionalDependency('sharp', [project, process.cwd()]);
+  const sharpEntry = resolveOptionalDependency('sharp', dependencySearchRoots(project));
   if (!sharpEntry) throw new Error(`${path.basename(filePath)} is not a PNG. Convert it to PNG, or install sharp in the project to compare JPEG, WebP or AVIF.`);
   const sharp = createRequire(import.meta.url)(sharpEntry);
   const {data, info} = await sharp(buffer).ensureAlpha().raw().toBuffer({resolveWithObject: true});

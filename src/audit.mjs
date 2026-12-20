@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {parseSafeHttpUrl, resolveOptionalDependency, toSafeSlug, writeJsonFile} from './common.mjs';
+import {parseSafeHttpUrl, resolveOptionalDependency, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {resolveChromium} from './browser.mjs';
 
 /**
@@ -268,7 +268,7 @@ export async function auditURL({
 }) {
   parseSafeHttpUrl(url, allowRemote);
 
-  const searchRoots = [project, process.cwd()];
+  const searchRoots = dependencySearchRoots(project);
   const chromium = await loadChromium(searchRoots);
   if (!chromium) {
     throw new Error('Playwright is not installed. In your project: npm install -D playwright && npx playwright install chromium');
@@ -327,7 +327,7 @@ export async function auditURL({
  */
 export async function captureAccessibilityOutline({url, allowRemote = false}) {
   parseSafeHttpUrl(url, allowRemote);
-  const browserType = await resolveChromium();
+  const browserType = await resolveChromium(dependencySearchRoots());
   if (!browserType) {
     return {ok: false, reason: 'playwright-missing', outline: []};
   }

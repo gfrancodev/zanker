@@ -3,7 +3,7 @@ name: zanker-pattern-research
 description: Research live, non-generic ways to build a component or interaction (navigation, hero, cards, pricing, forms, text effects, galleries, transitions) from a seed catalog and web search of Codrops, Awwwards, Godly and craft sources. Use for component ideas or when a pattern is open.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-pattern-research">

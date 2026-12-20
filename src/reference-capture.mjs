@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
-import {resolveWithin, toPosixPath, toSafeSlug, writeJsonFile} from './common.mjs';
+import {resolveWithin, toPosixPath, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {resolveChromium} from './browser.mjs';
 
 /**
@@ -129,7 +129,7 @@ function insertBeforeExtension(fileName, suffix) {
 /**
  * Every file of one capture, written once and indexed by URL.
  */
-class AssetStore {
+export class AssetStore {
   #directory;
   #limits;
   #byUrl = new Map();
@@ -184,8 +184,8 @@ class AssetStore {
    * @returns {object|null} The entry, or null when a limit refused the file.
    */
   save(url, body, contentType, source, finalUrl = url) {
-    const existing = this.#byUrl.get(normalizeUrl(url));
-    if (existing) return existing;
+    const existing = this.#byUrl.get(normalizeUrl(url)) || this.#byUrl.get(normalizeUrl(finalUrl));
+    if (existing) return this.alias(url, existing.url);
     const refusal = this.#refusal(body.length);
     if (refusal) return this.recordFailure(url, refusal);
     const kind = detectKind(contentType, finalUrl, body);
@@ -210,6 +210,19 @@ class AssetStore {
     const relativePath = toPosixPath(path.relative(this.#directory, absolutePath));
     const entry = {url: normalizeUrl(urls[0]), path: relativePath, contentType: '', kind: detectKind('', urls[0], body), bytes: body.length, sha256: sha256(body), source};
     return this.#register(urls, entry);
+  }
+
+  /**
+   * Indexes an already stored file under another URL that serves it, such as the
+   * address a redirect started from.
+   *
+   * @returns {object|null} The entry, or null when the target is not stored.
+   */
+  alias(url, targetUrl) {
+    const entry = this.#byUrl.get(normalizeUrl(targetUrl));
+    if (!entry) return null;
+    if (!this.has(url)) this.#byUrl.set(normalizeUrl(url), entry);
+    return entry;
   }
 
   get(url) {
@@ -672,6 +685,7 @@ async function runCollectors(request) {
   if (visits.length === 0 && request.engine !== 'auto' && request.engine !== 'fetch') {
     throw new Error(`The ${request.engine} collector did not run. ${attempts.join('; ')}`);
   }
+  for (const visit of visits) request.store.alias(request.url, visit.finalUrl);
   if (!request.store.get(request.url)) visits.push({collector: 'fetch', ...(await fetchPage(request))});
   return {visits, attempts};
 }
@@ -727,7 +741,7 @@ function normalizeCaptureRequest(options) {
     video: options.video !== false,
     limits: {...CAPTURE_LIMITS, ...(options.limits || {})},
     loadChromium: options.loadChromium || resolveChromium,
-    searchRoots: [project, process.cwd(), process.env.CLAUDE_PLUGIN_DATA].filter(Boolean),
+    searchRoots: dependencySearchRoots(project),
   };
 }
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {parseSafeHttpUrl, toSafeSlug, writeJsonFile} from './common.mjs';
+import {parseSafeHttpUrl, toSafeSlug, writeJsonFile, dependencySearchRoots} from './common.mjs';
 import {resolveChromium} from './browser.mjs';
 
 /**
@@ -72,7 +72,7 @@ export function describeElementChain(element) {
 export async function diagnoseElement({project, url, selector, allowRemote = false, loadChromium = resolveChromium}) {
   parseSafeHttpUrl(url, allowRemote);
 
-  const chromium = await loadChromium([project]);
+  const chromium = await loadChromium(dependencySearchRoots(project));
   if (!chromium) {
     throw new Error('Playwright is required in the target project. npm install -D playwright && npx playwright install chromium');
   }

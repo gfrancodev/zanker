@@ -1,6 +1,6 @@
 {
   "name": "zanker",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "type": "module",
   "description": "Development scripts for the Zanker plugin: tests and coverage. Not published, no global CLI, no installer.",

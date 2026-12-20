@@ -3,7 +3,7 @@ name: zanker-design-tokens
 description: Map, author and validate semantic design tokens while preserving existing brand contracts. Use for theme changes, whitelabel, token migration.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-design-tokens">

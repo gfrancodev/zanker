@@ -3,7 +3,7 @@ name: zanker-motion-design
 description: Design purposeful CSS/Motion/GSAP animation with reduced-motion equivalents. Use for animation, microinteraction, transitions, interactive motion.
 metadata:
   author: zanker
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 <skill name="zanker-motion-design">

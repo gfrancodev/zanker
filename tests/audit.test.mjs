@@ -107,10 +107,17 @@ test('axe runs when the project installed it, and its findings are summarised', 
 test('axe asked for but not installed stops the run before the browser opens', async () => {
   await withProject(async (project) => {
     const fake = makeFakeChromium();
-    await assert.rejects(
-      () => auditURL({project, url: URL_LOCAL, axe: true, loadChromium: fake.load}),
-      /axe-core is not installed/,
-    );
+    const previousData = process.env.CLAUDE_PLUGIN_DATA;
+    process.env.CLAUDE_PLUGIN_DATA = project;
+    try {
+      await assert.rejects(
+        () => auditURL({project, url: URL_LOCAL, axe: true, loadChromium: fake.load}),
+        /axe-core is not installed/,
+      );
+    } finally {
+      if (previousData === undefined) delete process.env.CLAUDE_PLUGIN_DATA;
+      if (previousData !== undefined) process.env.CLAUDE_PLUGIN_DATA = previousData;
+    }
     assert.equal(fake.calls.launches.length, 0);
   });
 });
