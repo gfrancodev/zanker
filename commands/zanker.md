@@ -8,7 +8,7 @@ $ARGUMENTS
 </task>
 
 <instructions>
-Handle the task above with the `zanker` subagent when your host exposes it. Otherwise load
+Start from the `use-zanker` skill (`${CLAUDE_PLUGIN_ROOT}/skills/use-zanker/SKILL.md`), which knows every skill and chain. Handle the task with the `zanker` subagent when your host exposes it. Otherwise load
 `${CLAUDE_PLUGIN_ROOT}/agents/zanker.md` and follow its `<process>` and `<skill_router>` directly.
 
 Before acting, match `<task>` to one `<route>` and load only that skill from

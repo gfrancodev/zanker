@@ -11,6 +11,39 @@ reorders the work is a minor at least.
 
 Nothing yet.
 
+## [1.2.0] - 2026-12-20
+
+### Added
+
+- `use-zanker` entry skill: a context router in XML (`<context>`, `<when>`, `<chain>`, `<done_when>`) that
+  links every step to its exact skill file, script and catalog, plus an atlas of every skill.
+- Automatic activation: a local `UserPromptSubmit` hook (`scripts/prompt-router.sh`) suggests
+  `use-zanker` when a prompt is clearly UI work and stays silent otherwise.
+- `zanker-visual-cloning` with `capture-reference.sh` (wget, Playwright and HTTP completion of one page
+  view: static files, DOM, HAR, screenshots, scroll and pointer frames, runtime animation facts),
+  `analyze-reference.sh` (tokens, typography, breakpoints, keyframes, easings, scroll-driven rules,
+  libraries with version, GLSL shaders, source-map sources, effect entry points with file and line) and
+  `compare-reference.sh` (dependency-free PNG diff with similarity and worst regions).
+- `zanker-web-quality` with `quality-audit.sh`: accessibility, SEO, performance and best-practice checks
+  on mobile and desktop, Lighthouse when installed, Playwright lab metrics otherwise.
+- `zanker-anti-slop` with `slop-scan.sh` and `references/slop-rules.json`, following the methods of
+  Impeccable (Apache-2.0) and Unslop (MIT); optional `--external` run of both tools.
+- `zanker-pattern-research` with `pattern-search.sh` and `references/pattern-ideas.json`: seed ideas,
+  research sources and web queries for 19 component families.
+- `zanker-demo-production` with `record-demo.sh`: scripted walkthrough recording to MP4, GIF or WebM
+  in desktop, laptop, mobile, vertical and square frames; HyperFrames, FFmpeg, json-server and image
+  bank guidance.
+
+### Changed
+
+- The agent's role now targets flawless UX/UI across accessibility, SEO, performance and best practices
+  on web, desktop and mobile; every new or changed screen ends with the anti-slop and quality gates.
+- A reference meant to be reproduced routes to `zanker-visual-cloning`; one meant as inspiration still
+  routes to design intelligence or art direction.
+- `zanker-dependency-mocking`, `zanker-scenario-engine` and `zanker-media-generation` cover json-server
+  mocks, believable fixture data and licensed images from free image banks.
+- `references/` and `vendor/` are declared in the install surface test, which they always shipped in.
+
 ## [1.1.0] - 2026-10-23
 
 ### Added

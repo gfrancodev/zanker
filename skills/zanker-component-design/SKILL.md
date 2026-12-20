@@ -3,7 +3,7 @@ name: zanker-component-design
 description: Build reusable accessible UI components in the existing frontend stack. Use for new button, modal, table, component library.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-component-design">

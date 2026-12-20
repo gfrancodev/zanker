@@ -26,7 +26,11 @@
     },
     {
       "step": 4,
-      "instruction": "Record source/provider, license, final dimensions and visual review; do not fabricate media generation when provider unavailable."
+      "instruction": "Prefer product photography; otherwise licensed Unsplash, Pexels or Pixabay images."
+    },
+    {
+      "step": 5,
+      "instruction": "Record source, author, license, URL, dimensions and visual review."
     }
   ],
   "outputs": [
@@ -43,5 +47,5 @@
     "project file reader",
     "browser if available"
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

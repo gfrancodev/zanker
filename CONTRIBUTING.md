@@ -44,8 +44,8 @@ Prefer a seam to a mock of the filesystem: the tests here use real temporary dir
 zanker/
 ├── .claude-plugin/        plugin.json and marketplace.json, source "."
 ├── .cursor-plugin/        the same pair for Cursor
-├── agents/zanker.md       role, 9-phase process, router over all 34 skills
-├── skills/<name>/         34 skills, one SKILL.md each
+├── agents/zanker.md       role, 9-phase process, router over all 40 skills
+├── skills/<name>/         40 skills, one SKILL.md each
 ├── knowledge/             23 JSON Knowledge Packs, 130 rules
 ├── scripts/               optional Node.js tools, PowerShell twins included
 ├── src/                   the modules those scripts call

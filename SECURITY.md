@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Zanker is at 1.1.0 and has a single supported line: the latest release. Fixes land on `main` and ship
+Zanker is at 1.2.0 and has a single supported line: the latest release. Fixes land on `main` and ship
 in the next tag.
 
 | Version | Supported |
@@ -62,6 +62,32 @@ that hosts it.
 `audit.sh` and `diagnose.sh` accept http and https only, and refuse any host other than loopback
 unless you pass `--allow-remote`. Point them at a production URL and you are sending a real request
 from your machine, with whatever that implies for logs and rate limits on the other end.
+
+### Capturing a reference downloads one page
+
+`capture-reference.sh` fetches the URL you give it and the files that page loads or references (styles,
+scripts, fonts, images, models, source maps), with wget, Playwright or plain HTTP, into
+`.zanker/references/<id>/`. It never crawls other pages, refuses URLs that carry credentials, sends no
+cookies, and stays under fixed size and count limits. Downloaded third-party code is read for analysis
+and never executed by Zanker outside the headless browser visit. Keep `.zanker/` in `.gitignore`; the
+script warns when it is not.
+
+### Auditing quality fetches the page you name
+
+`quality-audit.sh` downloads the HTML of the URL you pass and, when installed, runs Lighthouse or a
+headless Chromium against it. `record-demo.sh` drives the URL you pass through the steps you declare.
+
+### External linters are opt in
+
+`slop-scan.sh --external` runs `npx -y impeccable` and `npx -y unslop-mcp`, which downloads and executes
+those packages. The agent is instructed to ask before passing the flag.
+
+### The prompt hook stays local
+
+The plugin registers one `UserPromptSubmit` hook, `scripts/prompt-router.sh`. It reads the prompt on your
+machine, matches it against keyword lists, and when the prompt is clearly frontend work adds a short
+note suggesting the `use-zanker` skill. It makes no network call, writes nothing, and exits 0 on any error
+so it can never block a prompt.
 
 ### The knowledge packs are data, not code
 

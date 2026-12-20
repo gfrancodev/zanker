@@ -16,6 +16,13 @@ import {runDesignSearch} from '../src/design-search.mjs';
 import {searchReferenceSites} from '../src/reference-sites.mjs';
 import {searchComponents} from '../src/component-catalog.mjs';
 import {loadMotionCatalog, searchMotionTechniques} from '../src/motion-catalog.mjs';
+import {captureReference} from '../src/reference-capture.mjs';
+import {analyzeReference} from '../src/reference-analysis.mjs';
+import {compareImages} from '../src/reference-compare.mjs';
+import {auditQuality} from '../src/quality-audit.mjs';
+import {scanForSlop} from '../src/slop-scan.mjs';
+import {searchPatterns} from '../src/pattern-catalog.mjs';
+import {recordDemo} from '../src/demo-recorder.mjs';
 const [action,...args]=process.argv.slice(2);
 const o=parseCommandLineOptions(args);const project=path.resolve(String(o.project||process.cwd()));
 const print=(x)=>console.log(JSON.stringify(x,null,2));
@@ -62,6 +69,13 @@ async function main(){
    });
  }
  case 'a11y-outline':{if(!o.url)throw Error('--url required');return print(await captureAccessibilityOutline({url:o.url,allowRemote:o['allow-remote']===true}));}
+ case 'capture-reference':return print(await captureReference({project,url:o.url,engine:o.engine||'auto',id:o.id,frames:o.frames!==false,video:o.video!==false}));
+ case 'analyze-reference':return print(analyzeReference({project,id:o.id}));
+ case 'compare-reference':return print(await compareImages({project,reference:o.reference,candidate:o.candidate,threshold:o.threshold,name:o.name}));
+ case 'quality-audit':return print(await auditQuality({project,url:o.url,file:o.file,formFactors:o['form-factors'],lighthouse:o.lighthouse,name:o.name}));
+ case 'slop-scan':{const r=scanForSlop({project,path:o.path,external:o.external===true,name:o.name});print(r);return;}
+ case 'pattern-search':return print({ok:true,...searchPatterns(String(o.query||''),Number(o.limit||2))});
+ case 'record-demo':return print(await recordDemo({project,url:o.url,steps:o.steps,frame:o.frame,format:o.format,name:o.name,pause:o.pause}));
  default:throw Error('Unsupported script action; run one of the named .sh or .ps1 scripts.');
  }
 }

@@ -1,0 +1,58 @@
+{
+  "name": "zanker-pattern-research",
+  "description": "Research live, non-generic ways to build a component, from a seed catalog to a chosen direction.",
+  "triggers": [
+    "ideas for a component or interaction",
+    "non-generic navigation, menu, hero, cards or pricing",
+    "how do good sites do this",
+    "component pattern is still open"
+  ],
+  "knowledge": [
+    "components-states",
+    "navigation-data",
+    "motion-design",
+    "web-design"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "instruction": "Seed: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/pattern-search.sh --query \"<component or effect>\"`."
+    },
+    {
+      "step": 2,
+      "instruction": "Filter the seeds by the product: its voice, content shape, platform and design system."
+    },
+    {
+      "step": 3,
+      "instruction": "Search the web with the queries plus the product's specifics (industry, density, platform)."
+    },
+    {
+      "step": 4,
+      "instruction": "Reject results that are themselves slop: template galleries of glowing gradient cards, effects with no purpose, concepts that ignore real content."
+    },
+    {
+      "step": 5,
+      "instruction": "Choose two or three directions, each with its source URL, technique, motion parameters if visible, accessibility notes and the pitfall to avoid."
+    },
+    {
+      "step": 6,
+      "instruction": "For the chosen direction, run zanker-visual-cloning on the live example when its exact behavior matters, or zanker-component-design or zanker-motion-design to build it in the project's stack."
+    }
+  ],
+  "outputs": [
+    "Two or three directions with sources",
+    "Chosen direction and rationale",
+    "Handoff to implementing skill"
+  ],
+  "acceptance": [
+    "Every direction cites an opened source",
+    "Accessibility and reduced motion stated"
+  ],
+  "fallback": "Use catalog ideas and mark directions as unverified when no web search ran.",
+  "tools": [
+    "pattern-search.sh",
+    "web search",
+    "capture-reference.sh"
+  ],
+  "version": "1.2.0"
+}

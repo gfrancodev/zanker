@@ -1,0 +1,57 @@
+{
+  "name": "zanker-anti-slop",
+  "description": "Detect and remove AI-slop patterns with Impeccable and Unslop methods built in.",
+  "triggers": [
+    "looks AI-generated, vibecoded, generic or template",
+    "unslop, polish, make it bolder or quieter",
+    "review generated UI code before shipping",
+    "craft pass on a new screen"
+  ],
+  "knowledge": [
+    "visual-hierarchy",
+    "typography",
+    "color-systems",
+    "motion-design"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "instruction": "Scan: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/slop-scan.sh --project <absolute path> [--path <folder>] [--name before]`."
+    },
+    {
+      "step": 2,
+      "instruction": "Look at the render too: run `audit.sh` or open the screenshot, because composition-level slop (sameness of sections, centered everything, decorative imagery) is visible only rendered."
+    },
+    {
+      "step": 3,
+      "instruction": "Close findings the design system mandates, with the reason."
+    },
+    {
+      "step": 4,
+      "instruction": "Apply the moves in the order structure, color and type, surface, copy, motion, states."
+    },
+    {
+      "step": 5,
+      "instruction": "Re-scan with a new `--name` and compare the craft score and findings; render again and critique against the direction."
+    },
+    {
+      "step": 6,
+      "instruction": "When the user approved fetching them, add `--external` to also run Impeccable (`npx -y impeccable detect --json`) and Unslop (`npx -y unslop-mcp audit --json --no-fail`) and reconcile their findings with Zanker's."
+    }
+  ],
+  "outputs": [
+    "Before and after slop reports",
+    "Moves applied with closed findings",
+    "Findings closed by the design system"
+  ],
+  "acceptance": [
+    "No high-severity finding without reason",
+    "Rendered screen reviewed"
+  ],
+  "fallback": "Read the source against the pillars and report the scan as not run.",
+  "tools": [
+    "slop-scan.sh",
+    "audit.sh"
+  ],
+  "version": "1.2.0"
+}

@@ -25,6 +25,10 @@
     },
     {
       "step": 4,
+      "instruction": "When no mock layer exists, serve a coherent db.json with json-server."
+    },
+    {
+      "step": 5,
       "instruction": "Record mocked dependencies and validate with integrated runtime before claiming parity."
     }
   ],
@@ -42,5 +46,5 @@
     "project file reader",
     "browser if available"
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Seed ideas for components that do not read as generated, plus where to research more. Ideas are starting points: pick by the product's content and voice, then research live examples before building. Each idea names the technique and the pitfall that turns it into slop.",
+  "sources": [
+    {"name": "Codrops", "url": "https://tympanus.net/codrops/", "kind": "tutorials and demos with code", "best_for": ["navigation", "menus", "text effects", "hover", "page transitions", "webgl", "scroll"]},
+    {"name": "Awwwards", "url": "https://www.awwwards.com/", "kind": "award-winning sites", "best_for": ["hero", "scroll storytelling", "navigation", "portfolio"]},
+    {"name": "Godly", "url": "https://godly.website/", "kind": "curated web design with motion previews", "best_for": ["landing", "hero", "navigation", "typography"]},
+    {"name": "Navbar Gallery", "url": "https://www.navbar.gallery/", "kind": "navigation bar collection", "best_for": ["navigation"]},
+    {"name": "Land-book", "url": "https://land-book.com/", "kind": "landing page gallery", "best_for": ["landing", "pricing", "footer", "hero"]},
+    {"name": "Lapa Ninja", "url": "https://www.lapa.ninja/", "kind": "landing page gallery", "best_for": ["landing", "pricing", "testimonials"]},
+    {"name": "Siteinspire", "url": "https://www.siteinspire.com/", "kind": "curated sites by style and type", "best_for": ["editorial", "portfolio", "typography"]},
+    {"name": "Minimal Gallery", "url": "https://minimal.gallery/", "kind": "minimal web design", "best_for": ["editorial", "typography", "layout"]},
+    {"name": "One Page Love", "url": "https://onepagelove.com/", "kind": "single page sites", "best_for": ["landing", "portfolio"]},
+    {"name": "Hoverstates", "url": "https://www.hoverstat.es/", "kind": "interaction-rich sites", "best_for": ["hover", "cursor", "experimental"]},
+    {"name": "Component Gallery", "url": "https://component.gallery/", "kind": "design system components across systems", "best_for": ["components", "accessibility", "states"]},
+    {"name": "Mobbin", "url": "https://mobbin.com/", "kind": "real app screens and flows (account required)", "best_for": ["mobile", "onboarding", "flows", "empty states"]},
+    {"name": "Refero", "url": "https://refero.design/", "kind": "real product UI references (account required)", "best_for": ["dashboard", "saas", "forms", "tables"]},
+    {"name": "Rauno Freiberg craft", "url": "https://rauno.me/craft", "kind": "interaction craft studies", "best_for": ["micro-interactions", "menus", "toolbars"]},
+    {"name": "Emil Kowalski", "url": "https://emilkowal.ski/", "kind": "UI animation and component craft", "best_for": ["toasts", "drawers", "micro-interactions"]},
+    {"name": "animations.dev", "url": "https://animations.dev/", "kind": "web animation course and examples", "best_for": ["motion", "easing", "micro-interactions"]},
+    {"name": "Motion examples", "url": "https://motion.dev/examples", "kind": "Motion library examples", "best_for": ["motion", "layout animation", "gestures"]},
+    {"name": "GSAP showcase", "url": "https://gsap.com/showcase/", "kind": "sites built with GSAP", "best_for": ["scroll", "timelines", "text effects"]},
+    {"name": "Josh W. Comeau", "url": "https://www.joshwcomeau.com/", "kind": "CSS and interaction deep dives", "best_for": ["css", "springs", "whimsy"]},
+    {"name": "CodePen", "url": "https://codepen.io/", "kind": "live code experiments", "best_for": ["effects", "css", "canvas"]},
+    {"name": "Fonts In Use", "url": "https://fontsinuse.com/", "kind": "typography in real work", "best_for": ["typography"]},
+    {"name": "Typewolf", "url": "https://www.typewolf.com/", "kind": "font pairings and sites", "best_for": ["typography"]},
+    {"name": "Laws of UX", "url": "https://lawsofux.com/", "kind": "UX principles", "best_for": ["heuristics"]},
+    {"name": "Checklist Design", "url": "https://www.checklist.design/", "kind": "UX checklists per screen", "best_for": ["states", "forms", "flows"]},
+    {"name": "Dribbble", "url": "https://dribbble.com/", "kind": "visual concepts, often not production-real", "best_for": ["visual direction"], "caution": "Shots are concepts; verify every idea against real content and accessibility before building."}
+  ],
+  "components": [
+    {"name": "navigation", "terms": ["nav", "navbar", "menu", "header", "drawer", "navegação", "menu mobile"], "ideas": [
+      {"name": "Morphing menu", "how": "The menu trigger morphs into the panel's frame (shared element), so open and close read as one object.", "pitfall": "Morph longer than 350 ms feels sluggish; keep focus trapped in the open panel."},
+      {"name": "Bouncy bar", "how": "An active indicator slides between items with a slight spring overshoot.", "pitfall": "Overshoot above about 10 percent looks toy-like; respect reduced motion."},
+      {"name": "Layered drawer", "how": "Two or three panels slide in with staggered delays, the back layers tinted, giving depth to a single menu.", "pitfall": "More than three layers blur the hierarchy."},
+      {"name": "Side push", "how": "Opening the menu pushes the page sideways instead of covering it, keeping context visible.", "pitfall": "Layout shift on content; lock scroll and keep the trigger in place."},
+      {"name": "Bottom bar", "how": "Thumb-reachable primary navigation on mobile with a clear active state.", "pitfall": "More than five items; icons without labels."},
+      {"name": "Serif drawer", "how": "Full-screen drawer with large editorial serif links and a quiet utility row.", "pitfall": "Huge type that wraps badly on small widths."},
+      {"name": "Diagonal slide", "how": "The menu panel enters on a clipped diagonal (clip-path) for a directional, energetic reveal.", "pitfall": "Diagonal hides content mid-transition; keep it under 400 ms."},
+      {"name": "Expanding pill", "how": "A compact pill grows into the full menu with a layout animation.", "pitfall": "Text reflow during the growth; animate scale and clip, not width of text."},
+      {"name": "Page drop", "how": "The whole page drops or scales back to reveal the menu behind it.", "pitfall": "Motion sickness on large movement; offer reduced motion."},
+      {"name": "Push-down drawer", "how": "The menu opens from the top and pushes the page down rather than overlaying.", "pitfall": "Jank if height is animated; animate transform."},
+      {"name": "Scroll-aware header", "how": "Header hides on scroll down and returns on scroll up, shrinking to a compact bar.", "pitfall": "Hiding the only navigation on short pages."},
+      {"name": "Index list with hover preview", "how": "A plain typographic list where hovering shows a small image or preview near the cursor.", "pitfall": "Previews that cover the list; no equivalent on touch."},
+      {"name": "Mega menu with editorial column", "how": "Grouped links plus one featured story or product column chosen by content.", "pitfall": "Hover-only opening with no click or keyboard path."},
+      {"name": "Command palette as navigation", "how": "A keyboard-first launcher (Cmd/Ctrl K) that complements, never replaces, visible navigation.", "pitfall": "Discoverability: always show the shortcut."},
+      {"name": "Magnetic underline", "how": "An underline that follows the hovered item and settles on the active one.", "pitfall": "Underline that moves on focus but not on keyboard selection."}
+    ]},
+    {"name": "hero", "terms": ["hero", "banner", "above the fold", "landing", "capa"], "ideas": [
+      {"name": "Product-in-use hero", "how": "Lead with a real screen, photo or short loop of the product doing its job.", "pitfall": "A stock abstract 3D blob instead of the product."},
+      {"name": "Typographic statement", "how": "One oversized, specific sentence set in a distinctive face, with the action beside it.", "pitfall": "Generic slogan; the sentence must say what the product does."},
+      {"name": "Split with live data", "how": "Copy on one side, a live or realistic data panel on the other.", "pitfall": "Fake numbers that contradict the product."},
+      {"name": "Scroll-scrubbed reveal", "how": "The hero media scrubs with scroll (scroll-driven CSS or ScrollTrigger), then hands off to the next section.", "pitfall": "Scroll hijacking; never block normal scrolling."},
+      {"name": "Editorial cover", "how": "Magazine-like grid with a strong image crop, a kicker and a headline.", "pitfall": "Kicker that repeats the headline."}
+    ]},
+    {"name": "button", "terms": ["button", "cta", "botão", "call to action"], "ideas": [
+      {"name": "Press depth", "how": "Pressed state moves 1 to 2 px and darkens slightly, with a 100 ms response.", "pitfall": "Scale-down that shifts nearby text."},
+      {"name": "Label slide", "how": "On hover the label slides up and a duplicate slides in from below, clipped.", "pitfall": "Breaks for screen readers if the duplicate is not aria-hidden."},
+      {"name": "Magnetic pull", "how": "The button drifts a few pixels toward the cursor inside its hit area.", "pitfall": "Moves the target away from the pointer; keep it small and disable on touch."},
+      {"name": "Progress-in-button", "how": "The button becomes its own loading and success state.", "pitfall": "Width change that jumps the layout; reserve the width."}
+    ]},
+    {"name": "card", "terms": ["card", "tile", "cartão", "grid"], "ideas": [
+      {"name": "Asymmetric feature grid", "how": "One large item and several small ones, sized by importance, not three equal cards.", "pitfall": "Random sizes without a content reason."},
+      {"name": "List instead of cards", "how": "A dense typographic list with metadata columns often beats a card grid.", "pitfall": "Lost scannability without alignment."},
+      {"name": "Image-led card with quiet chrome", "how": "Full-bleed media, text below on the page background, no border or shadow.", "pitfall": "Inconsistent image ratios; set aspect-ratio."},
+      {"name": "Hover reveal of a second layer", "how": "Hover or focus reveals a detail line or action without moving the layout.", "pitfall": "Information only available on hover."}
+    ]},
+    {"name": "pricing", "terms": ["pricing", "plans", "preços", "planos"], "ideas": [
+      {"name": "Comparison table first", "how": "A real feature table with sticky plan headers instead of three marketing cards.", "pitfall": "Table that overflows on mobile without a plan switcher."},
+      {"name": "Usage slider", "how": "The user sets their volume and sees the price change live.", "pitfall": "Hidden pricing formula; show the math."},
+      {"name": "Single plan with clear add-ons", "how": "One plan, transparent extras.", "pitfall": "Add-ons that hide the real total."}
+    ]},
+    {"name": "testimonials", "terms": ["testimonials", "reviews", "depoimentos", "social proof"], "ideas": [
+      {"name": "Quote wall with real context", "how": "Short quotes with name, role, company and a link or date.", "pitfall": "Anonymous five-star cards."},
+      {"name": "Case study strip", "how": "One metric, one sentence, one logo per customer, linking to the story.", "pitfall": "Metrics without a source."},
+      {"name": "Marquee of logos, paused on hover", "how": "Slow continuous marquee with pause on hover and reduced motion.", "pitfall": "Fast loops; logos without permission."}
+    ]},
+    {"name": "footer", "terms": ["footer", "rodapé"], "ideas": [
+      {"name": "Oversized wordmark footer", "how": "The brand name set huge at the bottom with a tidy link grid above.", "pitfall": "Wordmark that overflows on mobile."},
+      {"name": "Useful footer", "how": "Status, changelog, contact and locale switcher, not just social icons.", "pitfall": "Dozens of SEO links."}
+    ]},
+    {"name": "form", "terms": ["form", "input", "formulário", "signup", "checkout field"], "ideas": [
+      {"name": "One question per step", "how": "Conversational steps for long forms, with progress and back.", "pitfall": "Hiding total length; show the step count."},
+      {"name": "Inline validation on blur", "how": "Validate after the user leaves a field, with the fix in the message.", "pitfall": "Errors while typing; color-only errors."},
+      {"name": "Floating label done right", "how": "Label stays visible above the value, never as placeholder only.", "pitfall": "Placeholder as label."}
+    ]},
+    {"name": "loader", "terms": ["loading", "loader", "skeleton", "carregamento", "spinner"], "ideas": [
+      {"name": "Content-shaped skeleton", "how": "Skeleton that matches the real layout and resolves without a shift.", "pitfall": "Generic grey bars that do not match the content."},
+      {"name": "Optimistic update", "how": "Show the result immediately and reconcile in the background.", "pitfall": "No rollback message on failure."},
+      {"name": "Progress with meaning", "how": "Name the step being done for waits over two seconds.", "pitfall": "Fake progress bars."}
+    ]},
+    {"name": "text-effect", "terms": ["text reveal", "headline animation", "split text", "tipografia animada"], "ideas": [
+      {"name": "Line mask reveal", "how": "Each line slides up inside a clipped line box, staggered 60 to 90 ms.", "pitfall": "Splitting words for screen readers; keep the original text accessible."},
+      {"name": "Variable font axis on scroll", "how": "Weight or width axis responds to scroll position.", "pitfall": "Reflow on every frame; prefer transform where possible."},
+      {"name": "Scramble to final", "how": "Characters resolve from noise to the final word once.", "pitfall": "Looping it; unreadable for long strings."}
+    ]},
+    {"name": "cursor", "terms": ["cursor", "pointer", "mouse follower"], "ideas": [
+      {"name": "Contextual cursor label", "how": "Cursor shows a short verb (View, Drag) over interactive media.", "pitfall": "Hiding the system cursor everywhere; disable on touch and reduced motion."},
+      {"name": "Blend-mode cursor", "how": "A circle with mix-blend-mode difference that inverts what it covers.", "pitfall": "Lag from heavy easing."}
+    ]},
+    {"name": "gallery", "terms": ["gallery", "carousel", "slider", "galeria", "portfolio"], "ideas": [
+      {"name": "Horizontal scroll section", "how": "Vertical scroll drives a horizontal track (sticky container).", "pitfall": "Trapping scroll; provide a normal list on mobile."},
+      {"name": "Drag with inertia", "how": "Drag the strip with momentum and snap points.", "pitfall": "No buttons for keyboard users."},
+      {"name": "Lightbox with shared transition", "how": "The thumbnail expands into the viewer (view transitions).", "pitfall": "Focus not returned to the thumbnail on close."}
+    ]},
+    {"name": "tabs", "terms": ["tabs", "segmented control", "abas"], "ideas": [
+      {"name": "Sliding indicator", "how": "Indicator moves between tabs with a layout animation.", "pitfall": "Arrow keys not moving between tabs."},
+      {"name": "Content crossfade with height animation", "how": "Panels crossfade while the container animates height.", "pitfall": "Animating height directly causes jank; use grid-template-rows 0fr to 1fr."}
+    ]},
+    {"name": "modal", "terms": ["modal", "dialog", "drawer", "sheet", "popover"], "ideas": [
+      {"name": "Origin-aware popover", "how": "Scale from the trigger's side so the popover feels attached.", "pitfall": "Centered scale for anchored UI."},
+      {"name": "Bottom sheet with drag to dismiss", "how": "Mobile sheet with snap points and a handle.", "pitfall": "No close button for keyboard and screen readers."}
+    ]},
+    {"name": "toast", "terms": ["toast", "notification", "snackbar", "notificação"], "ideas": [
+      {"name": "Stacked toasts", "how": "New toasts stack with slight scale on the ones behind, expanding on hover.", "pitfall": "Auto-dismissing errors."},
+      {"name": "Undo toast", "how": "Destructive actions happen with an undo window instead of a confirm dialog.", "pitfall": "Too short a window; pause on hover and focus."}
+    ]},
+    {"name": "empty-state", "terms": ["empty state", "zero state", "estado vazio", "no results"], "ideas": [
+      {"name": "Teach by example", "how": "Show a sample item or template the user can start from.", "pitfall": "A sad illustration and no action."},
+      {"name": "Explain why and next step", "how": "Say why it is empty and offer the one action that fills it.", "pitfall": "Same message for no data, no permission and error."}
+    ]},
+    {"name": "dashboard", "terms": ["dashboard", "admin", "table", "data", "painel"], "ideas": [
+      {"name": "Lead with the question", "how": "Top of the page answers the user's main question with one number and its trend.", "pitfall": "Twelve equal KPI cards."},
+      {"name": "Dense table with good defaults", "how": "Sticky header, right-aligned tabular numbers, row hover, column choice.", "pitfall": "Cards for tabular data."}
+    ]},
+    {"name": "page-transition", "terms": ["page transition", "route transition", "transição de página"], "ideas": [
+      {"name": "View transitions shared element", "how": "Keep one element continuous across routes with the View Transitions API.", "pitfall": "Long transitions blocking navigation."},
+      {"name": "Curtain wipe", "how": "A colored panel wipes across, the new page appears behind it.", "pitfall": "Running on every click; reserve for section changes."}
+    ]},
+    {"name": "scroll-storytelling", "terms": ["scrollytelling", "scroll animation", "parallax", "storytelling"], "ideas": [
+      {"name": "Sticky media, scrolling text", "how": "Media stays pinned while text steps change its state.", "pitfall": "Text steps that never align with media states on short viewports."},
+      {"name": "Subtle parallax layers", "how": "Two or three layers at different scroll speeds, small offsets.", "pitfall": "Large offsets cause nausea; disable on reduced motion."}
+    ]}
+  ]
+}

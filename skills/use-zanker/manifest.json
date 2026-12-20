@@ -1,0 +1,57 @@
+{
+  "name": "use-zanker",
+  "description": "Main entry point for Zanker: classifies any frontend UX/UI request into a context and runs the right skills, scripts and files in order.",
+  "triggers": [
+    "use zanker",
+    "any frontend UX/UI request that spans more than one skill",
+    "which zanker skill fits",
+    "make this interface perfect"
+  ],
+  "knowledge": [
+    "quality-gates",
+    "governance"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "instruction": "Restate the request as one unit of work."
+    },
+    {
+      "step": 2,
+      "instruction": "Pick the context or compose a chain from the atlas."
+    },
+    {
+      "step": 3,
+      "instruction": "State the chain before acting."
+    },
+    {
+      "step": 4,
+      "instruction": "Load each skill in its turn and run the scripts it names."
+    },
+    {
+      "step": 5,
+      "instruction": "Work autonomously inside scope; batch dependency questions."
+    },
+    {
+      "step": 6,
+      "instruction": "Close with done_when and the output contract."
+    }
+  ],
+  "outputs": [
+    "Chosen context and chain",
+    "Specialist deliverables in order",
+    "Final report"
+  ],
+  "acceptance": [
+    "Chain stated before acting",
+    "done_when met or gap reported",
+    "No approval point passed without the user"
+  ],
+  "fallback": "Run the chain from source reading and knowledge packs, reporting every check as not run.",
+  "tools": [
+    "optional local scripts (.sh/.ps1)",
+    "project file reader",
+    "browser if available"
+  ],
+  "version": "1.2.0"
+}

@@ -3,7 +3,7 @@ name: zanker-media-generation
 description: Create and optimize SVG/raster media with provenance and explicit project purpose. Use for illustration, hero art, banner, media.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-media-generation">
@@ -41,7 +41,8 @@ into context, and read the project manifest before proposing any implementation 
 <step n="1">Specify art purpose, dimensions, platform, license requirements, alt text and style.</step>
 <step n="2">For simple original SVG run the applicable script in `${CLAUDE_PLUGIN_ROOT}/scripts/`.</step>
 <step n="3">For raster use an authorized image-generation provider, then optimize with the applicable script in `${CLAUDE_PLUGIN_ROOT}/scripts/` if Sharp installed.</step>
-<step n="4">Record source/provider, license, final dimensions and visual review; do not fabricate media generation when provider unavailable.</step>
+<step n="4">For photography, prefer the product's own; otherwise use Unsplash, Pexels or Pixabay under their license (no implied endorsement, no recognizable trademarks used commercially), and Lorem Picsum only for wireframes.</step>
+<step n="5">Record source/provider, author, license, URL, final dimensions and visual review; do not fabricate media generation when provider unavailable.</step>
 </process>
 
 <deliverables>

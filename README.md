@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1.0-1f6feb">
+  <img alt="version" src="https://img.shields.io/badge/version-1.2.0-1f6feb">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2ea043">
   <img alt="skills" src="https://img.shields.io/badge/skills-33-0ea5a4">
   <img alt="rules" src="https://img.shields.io/badge/knowledge-130%20rules-8957e5">
@@ -109,12 +109,23 @@ required to say which rank an answer came from.
 
 ## What it does
 
-- **34 skills** with an explicit router, so the agent picks the right one instead of improvising.
+- **40 skills** (39 specialists plus the `use-zanker` entry point) with an explicit router, so the agent picks the right one instead of improvising.
   21 of them declare what they are *not* for, naming the correct neighbour.
 - **23 Knowledge Packs**, 130 rules, loaded selectively rather than pasted wholesale.
 - **A local Design Studio** for putting visual alternatives in front of a human and recording the choice.
 - **An isolated sandbox** that renders the real component in the project's own stack.
 - **A multi-viewport audit** in light and dark, with optional axe-core.
+- **Reference cloning by reverse engineering**: `capture-reference.sh` downloads a page's static files with
+  wget or Playwright, `analyze-reference.sh` extracts tokens, keyframes, easings, libraries, shaders and
+  the file and line where each effect starts, and `compare-reference.sh` scores the rebuild pixel by pixel.
+- **Quality to release level**: `quality-audit.sh` checks accessibility, SEO, performance and best
+  practices on mobile and desktop, with Lighthouse or Playwright lab metrics.
+- **Anti-slop built in**: `slop-scan.sh` finds the patterns that make UI look generated, following the
+  methods of Impeccable and Unslop, and the `zanker-anti-slop` skill applies the fix.
+- **Pattern research**: a seed catalog of non-generic component ideas plus live web research.
+- **Demos and videos**: `record-demo.sh` records real feature walkthroughs as MP4 or GIF in desktop,
+  mobile, vertical or square frames; HyperFrames for composed videos; json-server for believable data.
+- **Automatic activation**: a local prompt hook suggests `use-zanker` when a request is clearly UI work.
 - **Visual Spec** treated as documentation only, never as an input to code generation.
 
 ---
@@ -210,7 +221,7 @@ For the deeper integration each one supports, the per-tool guide has the exact c
 | GitHub Copilot | `.github/agents/*.agent.md` | [`adapters/copilot`](adapters/copilot/README.md) |
 | OpenCode | `.opencode/agents/`, `.claude/skills/` | [`adapters/opencode`](adapters/opencode/README.md) |
 
-**The 34 skills need no conversion.** Every `SKILL.md` already uses the Agent Skills frontmatter
+**The 40 skills need no conversion.** Every `SKILL.md` already uses the Agent Skills frontmatter
 contract, `name` plus `description`, which Claude Code, Copilot and OpenCode read natively. They only
 have to be visible at a path the tool scans, and each guide names it.
 
@@ -227,6 +238,11 @@ Playwright in your project, and `audit.sh --axe` needs `axe-core`:
 npm install -D playwright axe-core && npx playwright install chromium
 ```
 
+Reference capture uses `wget` when it is on PATH and falls back to plain HTTP. Lighthouse
+(`npm install -D lighthouse`) unlocks real Lighthouse scores in `quality-audit.sh`. FFmpeg turns demo
+recordings into MP4 and GIF. Playwright and Lighthouse also resolve from the plugin data folder, so one
+approved install serves every project.
+
 Without them, those commands say so rather than guessing.
 
 ---
@@ -238,7 +254,10 @@ Without them, those commands say so rather than guessing.
 - **axe-core covers part of WCAG, never all of it.** No automated claim of full conformance.
 - **No screenshot means untested, not passed.** The agent is required to say which checks did not run.
 - **No bundled model** and no media generation service.
-- **No site mirroring** (`wget`/`curl` recursive), third-party HTML/CSS copying, or bundled component libraries.
+- **No site mirroring.** Reference capture downloads one page view into `.zanker/` for reverse engineering;
+  it never crawls, never passes a login, and never copies third-party code or brand assets into your product.
+- **Lighthouse is not bundled.** Without it, `quality-audit.sh` reports static checks and Playwright lab
+  metrics, labeled as such.
 - **Design-search** needs Python 3; it does not persist `MASTER.md` to the app root or accept blocked UUPM flags.
 
 ---

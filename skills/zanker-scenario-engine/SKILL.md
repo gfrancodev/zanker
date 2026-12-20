@@ -3,7 +3,7 @@ name: zanker-scenario-engine
 description: Build deterministic mock states for loading, error, empty, overflow and user permissions. Use for component states, fixture design, no backend.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-scenario-engine">
@@ -38,7 +38,7 @@ into context, and read the project manifest before proposing any implementation 
 
 <process>
 <step n="1">List all distinct user-visible states and relevant transitions.</step>
-<step n="2">Create JSON array of id/label/props fixtures using synthetic data.</step>
+<step n="2">Create JSON array of id/label/props fixtures using synthetic data that reads as real: locale-true names, plausible values and dates, the longest real string, empty and partial records.</step>
 <step n="3">Supply wrapper/provider mocks for network, auth, locale and feature flags when needed.</step>
 <step n="4">Run previews at mobile and desktop sizes and check recovery interactions.</step>
 </process>

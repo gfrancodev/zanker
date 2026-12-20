@@ -3,7 +3,7 @@ name: zanker-visual-brainstorm
 description: Serve multiple design explorations and collect user selections locally. Use when two or three genuinely different UI directions must exist before anyone commits.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-visual-brainstorm">

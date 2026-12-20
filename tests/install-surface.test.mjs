@@ -22,8 +22,8 @@ const ALLOWED_TOP_LEVEL = Object.freeze([
   'AGENT.md', 'AGENTS.md', 'CHANGELOG.md', 'CODE_OF_CONDUCT.md', 'CONTRIBUTING.md',
   'LICENSE', 'README.md', 'SECURITY.md',
   'adapters/', 'agents/', 'assets/', 'commands/',
-  'knowledge/', 'package.json', 'plugin.json', 'rules/', 'schemas/', 'scripts/',
-  'skills/', 'src/', 'templates/', 'tests/',
+  'knowledge/', 'package.json', 'plugin.json', 'references/', 'rules/', 'schemas/', 'scripts/',
+  'skills/', 'src/', 'templates/', 'tests/', 'vendor/',
 ]);
 
 /**

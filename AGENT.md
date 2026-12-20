@@ -114,6 +114,25 @@ Playwright optional. Element-level DOM and computed CSS evidence, never a substi
 Visual Spec reference metadata only, not codegen and not schema validation.
 </guardrail>
 
+<guardrail script="capture-reference.sh, analyze-reference.sh">
+One page view of a reference: the files a browser loads for it and what they reference, under
+`.zanker/references/`. No crawling, credentials, login or paywall. Reverse engineer and re-implement;
+never paste third-party code or ship brand assets the user does not own.
+</guardrail>
+
+<guardrail script="quality-audit.sh">
+Static checks always; Lighthouse or Playwright lab metrics only when installed. Static scores are never
+reported as Lighthouse scores.
+</guardrail>
+
+<guardrail script="slop-scan.sh">
+Reads source only. `--external` fetches Impeccable and Unslop with npx and needs approval.
+</guardrail>
+
+<guardrail script="record-demo.sh">
+Drives the running app through declared steps. Never records real personal data.
+</guardrail>
+
 <guardrail>
 No `git reset --hard`, branch reset or bulk CSS override without user authorization.
 </guardrail>

@@ -1,0 +1,23 @@
+{
+  "name": "zanker-visual-cloning",
+  "description": "Reproduce a visual reference with high fidelity: capture static files, reverse engineer effects, rebuild and measure.",
+  "triggers": ["clone this site or screen", "make it look and behave like this reference", "reproduce this effect, animation or scroll experience", "replicate a visual reference with high fidelity"],
+  "knowledge": ["motion-design", "web-design", "design-tokens", "quality-gates"],
+  "workflow": [
+    {"step": 1, "instruction": "Identify the reference type and the target scope."},
+    {"step": 2, "instruction": "Capture the reference URL with capture-reference.sh."},
+    {"step": 3, "instruction": "Reverse engineer it with analyze-reference.sh."},
+    {"step": 4, "instruction": "Write the effect inventory from entry points, sources and shaders."},
+    {"step": 5, "instruction": "Map each effect onto the project's stack and tokens."},
+    {"step": 6, "instruction": "Rebuild structure, surface, motion, then states."},
+    {"step": 7, "instruction": "Render and compare with compare-reference.sh."},
+    {"step": 8, "instruction": "Iterate until the similarity target or six rounds."},
+    {"step": 9, "instruction": "Run accessibility, performance and responsive gates."},
+    {"step": 10, "instruction": "Report effects, similarity, substitutions and limitations."}
+  ],
+  "outputs": ["Capture folder and analysis.json", "Effect inventory", "Implementation", "Comparison reports", "Substituted asset list"],
+  "acceptance": ["Effects cite reference file and line", "Similarity measured per viewport", "Reduced motion and focus preserved"],
+  "fallback": "Download with wget and read the files directly; report missing runtime facts without Playwright.",
+  "tools": ["capture-reference.sh", "analyze-reference.sh", "compare-reference.sh", "audit.sh", "browser if available"],
+  "version": "1.2.0"
+}

@@ -1,0 +1,63 @@
+{
+  "name": "zanker-demo-production",
+  "description": "Produce demo videos, GIFs and composed clips of features with realistic data and licensed images.",
+  "triggers": [
+    "record a demo, walkthrough or GIF of a feature",
+    "launch video, vertical or square social clip",
+    "realistic mock data for a demo or preview",
+    "images for a mockup or showcase"
+  ],
+  "knowledge": [
+    "motion-design",
+    "media-production",
+    "quality-gates"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "instruction": "Define the story: who watches, where (site, social, sales call), length, aspect ratio, the one moment the feature must show, and the end state."
+    },
+    {
+      "step": 2,
+      "instruction": "Prepare the stage: realistic data per <mock_data>, licensed images per <image_sources>, a clean account state, no personal data, browser zoom at 100 percent."
+    },
+    {
+      "step": 3,
+      "instruction": "Choose the format from <formats>."
+    },
+    {
+      "step": 4,
+      "instruction": "Record: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/record-demo.sh --project <absolute path> --url <running app> --steps <steps.json> [--frame desktop|laptop|mobile|vertical|square] [--format mp4|gif|webm] [--name <slug>]`."
+    },
+    {
+      "step": 5,
+      "instruction": "Watch the output frame by frame at key moments: the first words fully visible, contrast of overlays, every title on screen long enough to read (about 0.3 s per word plus 1 s), no loading flashes, cursor never covering what matters."
+    },
+    {
+      "step": 6,
+      "instruction": "Compose or edit when needed with HyperFrames or FFmpeg; add captions for silent autoplay; export the sizes each channel needs."
+    },
+    {
+      "step": 7,
+      "instruction": "Deliver the files with their dimensions, duration, the data and image sources used, and how to re-record."
+    }
+  ],
+  "outputs": [
+    "Video or GIF per frame",
+    "Steps JSON and mock data",
+    "Provenance list"
+  ],
+  "acceptance": [
+    "Output played back",
+    "No personal data",
+    "Every image licensed"
+  ],
+  "fallback": "Write steps and a shot list; deliver WebM without FFmpeg.",
+  "tools": [
+    "record-demo.sh",
+    "HyperFrames",
+    "FFmpeg",
+    "json-server"
+  ],
+  "version": "1.2.0"
+}

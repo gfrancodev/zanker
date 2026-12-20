@@ -3,7 +3,7 @@ name: zanker-art-direction
 description: Develop distinctive, product-appropriate visual direction grounded in the user context. Use for new interface, premium visual, landing page, branding.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-art-direction">

@@ -1,0 +1,64 @@
+{
+  "name": "zanker-web-quality",
+  "description": "Bring a surface to release quality in accessibility, SEO, performance and best practices on mobile and desktop.",
+  "triggers": [
+    "Lighthouse score, Core Web Vitals, LCP, CLS, INP",
+    "SEO, metadata, structured data, indexing",
+    "accessibility, performance and best practices pass before release",
+    "make it perfect on mobile and desktop"
+  ],
+  "knowledge": [
+    "quality-gates",
+    "performance",
+    "layout-responsive",
+    "apple-guidelines",
+    "material-fluent-carbon"
+  ],
+  "workflow": [
+    {
+      "step": 1,
+      "instruction": "Identify the surface, its platform from <platforms>, and the running URL."
+    },
+    {
+      "step": 2,
+      "instruction": "Measure first: `bash ${CLAUDE_PLUGIN_ROOT}/scripts/quality-audit.sh --project <absolute path> --url <url> [--form-factors mobile,desktop] [--name before]`."
+    },
+    {
+      "step": 3,
+      "instruction": "Rank failures by user impact: blocked access and indexing first (missing names, zoom blocked, noindex, no viewport), then Core Web Vitals, then the rest."
+    },
+    {
+      "step": 4,
+      "instruction": "Fix in the project's code, smallest correct change each: semantic elements over ARIA, width and height or aspect-ratio on media, `loading=\"lazy\"` below the fold and `fetchpriority=\"high\"` on the LCP image, defer or module scripts, preconnect to critical origins, `font-display: swap` with a metric-matched fallback, modern image formats, unique title and description per route, canonical, Open Graph, JSON-LD that parses, one h1 and ordered headings."
+    },
+    {
+      "step": 5,
+      "instruction": "Re-measure with the same command and a new `--name`, then compare before and after per category and form factor."
+    },
+    {
+      "step": 6,
+      "instruction": "Repeat until every category reaches 100 where Lighthouse runs, or every static check passes and every lab metric is rated good, or until what remains needs a decision outside the code (third-party script, hosting, content)."
+    },
+    {
+      "step": 7,
+      "instruction": "Run zanker-accessibility-audit for keyboard and screen reader behavior that automation cannot prove."
+    }
+  ],
+  "outputs": [
+    "Before and after reports per form factor",
+    "Fixes tied to checks",
+    "Remaining issues with owner"
+  ],
+  "acceptance": [
+    "Scores measured before and after",
+    "Mobile and desktop both measured",
+    "No fix lowers another category"
+  ],
+  "fallback": "Review HTML and source against the same checks and report metrics as not measured.",
+  "tools": [
+    "quality-audit.sh",
+    "audit.sh",
+    "browser if available"
+  ],
+  "version": "1.2.0"
+}

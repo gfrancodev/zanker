@@ -3,7 +3,7 @@ name: zanker-dependency-mocking
 description: Supply deterministic providers and mock APIs to reproduce component behavior without production services. Use for auth provider, API down, complex page sandbox.
 metadata:
   author: zanker
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 <skill name="zanker-dependency-mocking">
@@ -40,7 +40,8 @@ into context, and read the project manifest before proposing any implementation 
 <step n="1">Identify runtime dependencies before attempting mock.</step>
 <step n="2">Prefer adapting existing DI/providers, Storybook decorators or MSW handlers.</step>
 <step n="3">Use synthetic fixtures and explicit roles, flags and locales.</step>
-<step n="4">Record mocked dependencies and validate with integrated runtime before claiming parity.</step>
+<step n="4">When the project has no mock layer and the real API is unavailable, serve a coherent `db.json` with json-server (`npx json-server db.json`, v1 beta: `_embed`, `_page`, `_per_page`, `field:op=value` filters): locale-true names and values, consistent relations, long strings, an empty collection and an error-shaped record. Fetching it with npx needs approval unless the project has it.</step>
+<step n="5">Record mocked dependencies and validate with integrated runtime before claiming parity.</step>
 </process>
 
 <deliverables>
